@@ -1,0 +1,37 @@
+managed implementation in class zbp_r_invheader unique;
+strict ( 2 );
+with draft;
+define behavior for ZR_INVHEADER //alias <alias_name>
+persistent table zdb_invhdr
+draft table zdb_invhdr_d
+lock master
+total etag Lastchangedat
+authorization master ( instance,global )
+etag master Lastchangedat
+{
+  create ( authorization : global );
+  update;
+  delete;
+  field ( readonly ) Id;
+  association _item { create;with draft; }
+  draft action Edit;
+  draft action Resume;
+  draft action Discard;
+  draft action Activate optimized;
+  draft determine action Prepare;
+  static action uploadExcel deep parameter ZAE_UPLOAD_EXCEL;
+//  side effects { action uploadExcel affects $self, messages;}
+}
+
+define behavior for ZE_INVITEM //alias <alias_name>
+persistent table zdb_invitm
+draft table zdb_invitm_d
+lock dependent by _header
+authorization dependent by _header
+etag master Lastchangedat
+{
+  update;
+  delete;
+  field ( readonly ) Id, Supplierinvoiceitem;
+  association _header{with draft;}
+}

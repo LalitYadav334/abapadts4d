@@ -1,0 +1,5 @@
+CLASS zbp_r_mktuploadhdr DEFINITION PUBLIC ABSTRACT FINAL FOR BEHAVIOR OF zr_mktuploadhdr.
+ENDCLASS.
+
+CLASS zbp_r_mktuploadhdr IMPLEMENTATION.
+ENDCLASS.

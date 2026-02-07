@@ -1,0 +1,67 @@
+@Metadata.layer: #CORE
+@UI.headerInfo: 
+{
+    typeName: 'MKT Upload Data',
+    typeNamePlural: 'MKT Upload Data',
+    title: { type: #STANDARD, label: 'PRA Contract', value: 'Pracontract' },
+    description: { label: 'User Name', value: 'Enduser' }
+}
+    @Search.searchable: true
+annotate entity ZC_MKTUPLOADITM
+    with 
+{
+@UI.facet: [{
+    id: 'ITEM',
+    purpose: #STANDARD,
+    position: 10,
+    label: 'MKT Upload ITEM',
+    type: #IDENTIFICATION_REFERENCE
+}]
+    @UI.lineItem: [{ position: 5, label: 'Enduser', importance: #HIGH }]
+    @UI.identification: [{ position: 5, label: 'Enduser' }]
+    @Search.defaultSearchElement: true
+    Enduser;
+    @UI.lineItem: [{ position: 10, label: 'Fileid', importance: #HIGH }]
+    @UI.identification: [{ position: 10, label: 'Fileid' }]
+    Fileid;
+    @UI.lineItem: [{ position: 15, label: 'Pracontract', importance: #HIGH }]
+    @UI.identification: [{ position: 15, label: 'Pracontract' }]
+    Pracontract;
+    @UI.lineItem: [{ position: 20, label: 'Marketingtype', importance: #HIGH }]
+    @UI.identification: [{ position: 20, label: 'Marketingtype' }]
+    Marketingtype;
+    @UI.lineItem: [{ position: 25, label: 'Deductionreimbursementtype', importance: #HIGH }]
+    @UI.identification: [{ position: 25, label: 'Deductionreimbursementtype' }]
+    Deductionreimbursementtype;
+    @UI.lineItem: [{ position: 30, label: 'Deductionreimbursementpercent', importance: #HIGH }]
+    @UI.identification: [{ position: 30, label: 'Deductionreimbursementpercent' }]
+    Deductionreimbursementpercent;
+    @UI.lineItem: [{ position: 35, label: 'Pravolumebasiscode', importance: #HIGH }]
+    @UI.identification: [{ position: 35, label: 'Pravolumebasiscode' }]
+    Pravolumebasiscode;
+    @UI.lineItem: [{ position: 40, label: 'Deductionreimbursementrateamt', importance: #HIGH }]
+    @UI.identification: [{ position: 40, label: 'Deductionreimbursementrateamt' }]
+    Deductionreimbursementrateamt;
+    @UI.lineItem: [{ position: 45, label: 'Currency', importance: #HIGH }]
+    @UI.identification: [{ position: 45, label: 'Currency' }]
+    Currency;
+    @UI.lineItem: [{ position: 50, label: 'Praddctdfixedamount', importance: #HIGH }]
+    @UI.identification: [{ position: 50, label: 'Praddctdfixedamount' }]
+    Praddctdfixedamount;
+    @UI.lineItem: [{ position: 55, label: 'Amountisrecoupedflag', importance: #HIGH }]
+    @UI.identification: [{ position: 55, label: 'Amountisrecoupedflag' }]
+    Amountisrecoupedflag;
+    @UI.lineItem: [{ position: 60, label: 'Methodtablecode', importance: #HIGH }]
+    @UI.identification: [{ position: 60, label: 'Methodtablecode' }]
+    Methodtablecode;
+    @UI.lineItem: [{ position: 65, label: 'Companycode', importance: #HIGH }]
+    @UI.identification: [{ position: 65, label: 'Companycode' }]
+    Companycode;
+    @UI.lineItem: [{ position: 70, label: 'Creditplantventure', importance: #HIGH }]
+    @UI.identification: [{ position: 70, label: 'Creditplantventure' }]
+    Creditplantventure;
+    @UI.lineItem: [{ position: 75, label: 'Creditplantdivisionofinterest', importance: #HIGH }]
+    @UI.identification: [{ position: 75, label: 'Creditplantdivisionofinterest' }]
+    Creditplantdivisionofinterest;
+    
+}

@@ -1,0 +1,79 @@
+@Metadata.layer: #CORE
+@UI: {
+headerInfo:
+ {
+    typeName: 'MKT Upload Header', 
+    typeNamePlural: 'Invoices',
+    title: { type: #STANDARD, label: 'PRA Contract ', value: 'Pracontract' },
+    description: { label: 'User Name', value: 'Enduser' }
+} 
+}
+@Search.searchable: true
+annotate entity ZC_MKTUPLOADHDR
+    with 
+{
+//Below facet Annotations are used to display selected row of header level data and item level data in object page 
+@UI.facet: [{
+    id: 'MKTHEADER',    
+    position: 10,
+    label: 'MKT Upload Header',
+    type: #IDENTIFICATION_REFERENCE
+},
+
+{   
+    id: 'MKTITEM',
+    purpose: #STANDARD,
+    type: #LINEITEM_REFERENCE,
+    position: 15,
+    label: 'MKT Upload Item',
+    targetElement: '_item'
+}]
+    @UI.lineItem: [{ position: 5, label: 'Enduser', importance: #HIGH }]
+    @UI.identification: [{ position: 5, label: 'Enduser' }]
+    @UI.selectionField: [{ position: 5}]
+    @Search.defaultSearchElement: true
+    Enduser;
+    @UI.lineItem: [{ position: 10, label: 'Fileid', importance: #HIGH }]
+    @UI.identification: [{ position: 10, label: 'Fileid' }]
+    Fileid;
+    @UI.lineItem: [{ position: 15, label: 'Pracontract', importance: #HIGH }]
+    @UI.identification: [{ position: 15, label: 'Pracontract' }]
+    @Search.defaultSearchElement: true
+    @UI.selectionField: [{ position: 15 }]
+    @EndUserText.label: 'Pracontract'
+    Pracontract;
+    @UI.lineItem: [{ position: 20, label: 'Dbaction', importance: #HIGH }]
+    @UI.identification: [{ position: 20, label: 'Dbaction' }]
+    Dbaction;
+    @UI.lineItem: [{ position: 25, label: 'Measurementpoint', importance: #HIGH }]
+    @UI.identification: [{ position: 25, label: 'Measurementpoint' }]
+    Measurementpoint;
+    @UI.lineItem: [{ position: 30  },
+                   { type: #FOR_ACTION, dataAction: 'uploadExcel', label: 'Upload Excel' }]
+    @UI.identification: [{ position: 30, label: 'Well' }]
+    @EndUserText.label: 'Well'
+    Well;
+    @UI.lineItem: [{ position: 35  },
+                   { type: #FOR_ACTION, dataAction: 'processRecords', label: 'Process Records' }]
+    @UI.identification: [{ position: 35, label: 'Wellcompletion' }]
+    @EndUserText.label: 'Wellcompletion'
+    Wellcompletion;
+    @UI.lineItem: [{ position: 40  },
+                   { type: #FOR_ACTION, dataAction: 'clearStaging', label: 'Clear Staging' }]
+    @UI.identification: [{ position: 40, label: 'Pramaterial' }]
+    @EndUserText.label: 'Pramaterial'
+    Pramaterial;
+    @UI.lineItem: [{ position: 45, label: 'Effectivefromdate' }]
+    @UI.identification: [{ position: 45, label: 'Effectivefromdate' }]
+    Effectivefromdate;
+    @UI.lineItem: [{ position: 50, label: 'Effectivetodate' }]
+    @UI.identification: [{ position: 50, label: 'Effectivetodate' }]
+    Effectivetodate;
+    @UI.lineItem: [{ position: 55, label: 'Contractmarketingcostcontrol', importance: #HIGH }]
+    @UI.identification: [{ position: 55, label: 'Contractmarketingcostcontrol' }]
+    Contractmarketingcostcontrol;
+    @UI.lineItem: [{ position: 60, label: 'Createdat', importance: #HIGH }]
+    @UI.identification: [{ position: 60, label: 'Createdat' }]
+    Createdat;
+    
+}

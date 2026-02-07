@@ -1,0 +1,55 @@
+@Metadata.layer: #CORE
+@UI.headerInfo: 
+{
+    typeName: 'InvoiceData',
+    typeNamePlural: 'InvoiceData',
+    title: { type: #STANDARD, label: 'Invoice Id', value: 'Id' },
+    description: { label: 'Created on', value: 'Lastchangedat' }
+}
+    @Search.searchable: true
+annotate entity ZC_INVITEM
+    with 
+{
+@UI.facet: [{
+    id: 'ITEM',
+    purpose: #STANDARD,
+    position: 10,
+    label: 'INVOICE ITEM',
+    type: #IDENTIFICATION_REFERENCE
+}]
+    @UI.lineItem: [{ position: 5, label: 'Id' }]
+    @UI.identification: [{ position: 5, label: 'Id' }]
+    @Search.defaultSearchElement: true
+    Id;
+    @UI.lineItem: [{ position: 10, label: 'Supplierinvoiceitem' }]
+    @UI.identification: [{ position: 10, label: 'Supplierinvoiceitem' }]
+    Supplierinvoiceitem;
+    @UI.lineItem: [{ position: 15, label: 'Sapinvoicenumber' }]
+    @UI.identification: [{ position: 15, label: 'Sapinvoicenumber' }]
+    Sapinvoicenumber;
+    @UI.lineItem: [{ position: 15, label: 'Purchaseorder' }]
+    @UI.identification: [{ position: 15, label: 'Purchaseorder' }]
+    Purchaseorder;
+    @UI.lineItem: [{ position: 20, label: 'Purchaseorderitem' }]
+    @UI.identification: [{ position: 20, label: 'Purchaseorderitem' }]
+    Purchaseorderitem;
+    @UI.lineItem: [{ position: 25, label: 'Itemamount' }]
+    @UI.identification: [{ position: 25, label: 'Itemamount' }]
+    Itemamount;
+    @UI.lineItem: [{ position: 30, label: 'Amtcurrency' }]
+    @UI.identification: [{ position: 30, label: 'Amtcurrency' }]
+    Amtcurrency;
+    @UI.lineItem: [{ position: 25, label: 'Itmquantity' }]
+    @UI.identification: [{ position: 25, label: 'Itmquantity' }]
+    Itmquantity;
+    @UI.lineItem: [{ position: 30, label: 'Qtyunit' }]
+    @UI.identification: [{ position: 30, label: 'Qtyunit' }]
+    Qtyunit;
+    @UI.lineItem: [{ position: 35, label: 'Lastchangedat' }]
+    @UI.identification: [{ position: 35, label: 'Lastchangedat' }]
+    Lastchangedat;
+    @UI.lineItem: [{ position: 40, label: 'Locallastchangedat' }]
+    @UI.identification: [{ position: 40, label: 'Locallastchangedat' }]
+    Locallastchangedat;
+    
+}

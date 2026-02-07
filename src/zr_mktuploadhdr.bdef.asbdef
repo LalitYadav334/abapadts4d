@@ -1,0 +1,31 @@
+managed implementation in class zbp_r_mktuploadhdr unique;
+strict ( 2 );
+define behavior for ZR_MKTUPLOADHDR //alias <alias_name>
+persistent table zdb_mktuploadhdr
+lock master
+authorization master ( instance )
+//etag master <field_name>
+{
+  create ( authorization : global );
+  update;
+  delete;
+  field ( readonly ) Enduser, Fileid, Pracontract;
+  association _item { create; }
+  static action uploadExcel deep parameter ZAE_UPLOAD_EXCEL;
+  static action processRecords result[1] $self;
+  static action clearStaging result[1] $self;
+
+}
+
+define behavior for ZE_MKTUPLOADITM //alias <alias_name>
+persistent table zdb_mktuploaditm
+lock dependent by _header
+authorization dependent by _header
+//etag master <field_name>
+{
+  update;
+  delete;
+  field ( readonly ) Enduser, Fileid, Pracontract;
+  field( readonly, numbering : managed ) Itemuuid;
+  association _header;
+}

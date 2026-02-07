@@ -1,0 +1,5 @@
+@EndUserText.label: 'Invoice Application Service Definition'
+define service ZSD_INVOICE {
+  expose ZC_INVHEADER;
+  expose ZC_INVITEM;
+}

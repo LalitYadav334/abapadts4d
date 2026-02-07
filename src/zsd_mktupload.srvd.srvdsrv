@@ -1,0 +1,5 @@
+@EndUserText.label: 'Service Definition'
+define service ZSD_MKTUPLOAD {
+  expose ZC_MKTUPLOADHDR;
+  expose ZC_MKTUPLOADITM;
+}
